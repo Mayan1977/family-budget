@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Family Budget / תקציב משפחתי</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div>
+        <h1 data-i18n="title">Family Budget</h1>
+        <div class="sub" id="syncText">Loading...</div>
+      </div>
+      <div class="lang" aria-label="Language">
+        <button id="enBtn" class="active" type="button">EN</button>
+        <button id="heBtn" type="button">HE</button>
+      </div>
+    </div>
+    <nav>
+      <button type="button" class="tab active" data-tab="dashboard" data-i18n="tabDashboard">Dashboard</button>
+      <button type="button" class="tab" data-tab="entry" data-i18n="tabEntry">Add</button>
+      <button type="button" class="tab" data-tab="future" data-i18n="tabFuture">Future</button>
+      <button type="button" class="tab" data-tab="goals" data-i18n="tabGoals">Goals</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="dashboard" class="panel active">
+      <div class="grid">
+        <div class="card metric-card"><span data-i18n="income">Income</span><strong id="income">--</strong></div>
+        <div class="card metric-card"><span data-i18n="fixed">Fixed</span><strong id="fixed">--</strong></div>
+        <div class="card metric-card"><span data-i18n="spending">Spending</span><strong id="spending">--</strong></div>
+        <div class="card metric-card"><span data-i18n="left">Left</span><strong id="left">--</strong></div>
+      </div>
+      <div class="card status-card">
+        <div><span data-i18n="reviewMonth">Review month</span>: <strong id="month">--</strong></div>
+        <div class="status" id="status">--</div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="recent">Recent entries</h2>
+        <div id="recentList" class="list"></div>
+      </div>
+    </section>
+
+    <section id="entry" class="panel">
+      <div class="card">
+        <h2 data-i18n="quickAdd">Quick add</h2>
+        <form id="transactionForm">
+          <label><span data-i18n="date">Date</span><input name="date" type="date" required></label>
+          <label><span data-i18n="amount">Amount</span><input name="amount" type="number" inputmode="decimal" step="0.01" required></label>
+          <label><span data-i18n="type">Type</span><select name="type" id="typeSelect"></select></label>
+          <label><span data-i18n="currency">Currency</span><select name="currency" id="currencySelect"></select></label>
+          <label><span data-i18n="category">Category</span><select name="category" id="categorySelect"></select></label>
+          <label><span data-i18n="owner">Owner</span><select name="owner" id="ownerSelect"></select></label>
+          <label><span data-i18n="account">Account</span><select name="account" id="accountSelect"></select></label>
+          <label><span data-i18n="paid">Paid?</span><select name="paid"><option>Yes</option><option>No</option></select></label>
+          <label><span data-i18n="descriptionEn">Description EN</span><input name="descriptionEn" autocomplete="off"></label>
+          <label><span data-i18n="descriptionHe">Description HE</span><input name="descriptionHe" autocomplete="off"></label>
+          <label class="span-2"><span data-i18n="notes">Notes</span><textarea name="notes"></textarea></label>
+          <div class="actions span-2">
+            <button class="primary" type="submit" data-i18n="save">Save</button>
+            <button class="secondary" type="button" id="refreshBtn" data-i18n="refresh">Refresh</button>
+            <span id="entryMsg" class="message"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="future" class="panel">
+      <div class="card">
+        <h2 data-i18n="plannedExpense">Planned expense</h2>
+        <form id="futureForm">
+          <label><span data-i18n="date">Date</span><input name="date" type="date" required></label>
+          <label><span data-i18n="amount">Amount</span><input name="amount" type="number" inputmode="decimal" step="0.01" required></label>
+          <label><span data-i18n="category">Category</span><select name="category" id="futureCategorySelect"></select></label>
+          <label><span data-i18n="owner">Owner</span><select name="owner" id="futureOwnerSelect"></select></label>
+          <label><span data-i18n="currency">Currency</span><select name="currency" id="futureCurrencySelect"></select></label>
+          <label><span data-i18n="priority">Priority</span><select name="priority" id="prioritySelect"></select></label>
+          <label><span data-i18n="futureStatus">Status</span><select name="status" id="statusSelect"></select></label>
+          <label><span data-i18n="descriptionEn">Description EN</span><input name="descriptionEn" autocomplete="off"></label>
+          <label><span data-i18n="descriptionHe">Description HE</span><input name="descriptionHe" autocomplete="off"></label>
+          <label class="span-2"><span data-i18n="notes">Notes</span><textarea name="notes"></textarea></label>
+          <div class="actions span-2">
+            <button class="primary" type="submit" data-i18n="saveFuture">Save planned expense</button>
+            <span id="futureMsg" class="message"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="goals" class="panel">
+      <div class="card">
+        <h2 data-i18n="goalProgress">Goal progress</h2>
+        <div id="goalsList" class="list"></div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="updateGoal">Update goal</h2>
+        <form id="goalForm">
+          <label class="span-2"><span data-i18n="goal">Goal</span><select name="goalRow" id="goalSelect"></select></label>
+          <label><span data-i18n="target">Target NIS</span><input name="target" type="number" inputmode="numeric"></label>
+          <label><span data-i18n="current">Current saved</span><input name="current" type="number" inputmode="numeric"></label>
+          <label><span data-i18n="monthly">Monthly plan</span><input name="monthly" type="number" inputmode="numeric"></label>
+          <label><span data-i18n="targetDate">Target date</span><input name="targetDate" type="date"></label>
+          <div class="actions span-2">
+            <button class="primary" type="submit" data-i18n="saveGoal">Update goal</button>
+            <span id="goalMsg" class="message"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
